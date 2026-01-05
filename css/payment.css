@@ -1,0 +1,42 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.movie-title {
+    background: linear-gradient(45deg, rgba(34, 193, 195, 1) 0%, rgba(253, 187, 45, 1) 66%);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+    padding: 10px;
+    border-radius: 10px;
+    width: 100%;
+    max-width: 1280px;
+    text-align: center;
+}
+
+.pyment-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items:center;
+    gap: 40px;
+    padding: 50px;
+}
+.pyment-logo {
+    text-shadow: 0px 5px 0px rgba(0, 0, 0, 0.3);
+}
+
+.pyment-msg{
+    color: #008000;
+}

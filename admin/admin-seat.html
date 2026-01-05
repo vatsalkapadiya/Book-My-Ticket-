@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>admin-Seat</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/admin-coman.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="admin-navbar d-flex justify-content-between align-items-center px-4">
+        <div class="brand d-flex align-items-center gap-2">
+            <i class="fa-solid fa-film text-warning"></i>
+            <a href="./home.html" class="text-white fw-bold text-decoration-none">Book My Ticket</a>
+        </div>
+        <div class="user-icon">
+            <i class="fa-solid fa-user fa-lg text-warning"></i>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <main class="admin-main d-flex">
+        <aside class="sidebar p-3">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a href="./admin-cinema.html" class="nav-link">Cinema</a></li>
+                <li class="nav-item"><a href="./admin-movie.html" class="nav-link">Movie</a></li>
+                <li class="nav-item"><a href="./admin-seat.html" class="nav-link active">Seat</a></li>
+            </ul>
+        </aside>
+
+        <section class="content container-fluid py-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1 class="fw-bold">SEAT</h1>
+
+                <!-- FIXED BUTTON -->
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addSeatModal">
+                    + Add SEAT
+                </button>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>SID</th>
+                            <th>CINEMA</th>
+                            <th>MOVIE</th>
+                            <th>TIME</th>
+                            <th>SEAT</th>
+                            <th>PRICE</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="seat-Table"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- ADD/EDIT MODAL -->
+    <div class="modal fade" id="addSeatModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Seat Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="mb-3">
+                        <select class="form-select" id="CinemaList">
+                            <option value="" disabled selected>Select Cinema</option>
+                        </select>
+                        <span id="err-cinema-dropdown"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <select class="form-select" id="movieList">
+                            <option value="" disabled selected>Select Movie</option>
+                        </select>
+                        <span id="err-movie-dropdown"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <select class="form-select" id="timeList">
+                            <option value="" disabled selected>Select Time</option>
+                        </select>
+                        <span id="err-time-dropdown"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="number" id="totalseat" class="form-control">
+                        <label for="totalseat">Total Seats</label>
+                        <span id="err-seat-msg"></span>
+                    </div>
+
+                    <div class="form-floating mb-3">
+                        <input type="number" id="totalprice" class="form-control">
+                        <label for="totalprice">Price Per Seat</label>
+                        <span id="err-price-msg"></span>
+                    </div>
+
+                    <button class="btn btn-primary w-100" id="seat_add">Add +</button>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin-seat.js"></script>
+    <script src="../assets/bootstrap-5.0.2-dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>

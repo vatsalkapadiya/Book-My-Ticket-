@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book My Ticket</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!--swiper-Slider-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="./assets/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/home.css">
+
+    <!-- js -->
+    <script src="../js/user_home.js" defer></script>
+</head>
+
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="./home.html" class="animate__animated animate__backInDown brand">
+                <i class="fa-solid fa-film fa-bounce"></i> Book My Ticket
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger-menu">
+                <span></span>
+            </label>
+
+            <ul class="menu">
+                <li><a href="./home.html" active>Home</a></li>
+                <li><a href="./movie.html">Movies</a></li>
+                <li><a href="./cinema.html">Cinema</a></li>
+                <li><a href="./home.html">Plays</a></li>
+                <li><a href="./home.html">Sports</a></li>
+                <li><a href="./home.html">Events</a></li>
+                <li><a href="#">ContactUs</a></li>
+                <li>
+                    <form class="search">
+                        <input type="search" placeholder="🔍 Search for Movie, Cinema and Other">
+                    </form>
+                </li>
+                <li><a href="../registration.html"><button class="nav-btn">Sing Up</button></a></li>
+            </ul>
+        </div>
+    </header>
+    <main class="main-container">
+        <!--Slider-->
+        <section class="Slider">
+            <div class="swiper mySwiper add-container">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="../assets/img/slider1.avif" alt="slide1_error"></div>
+                    <div class="swiper-slide"><img src="../assets/img/slide2.avif" alt="slide2_error"></div>
+                    <div class="swiper-slide"><img src="../assets/img/slide3.avif" alt="slide3_error"></div>
+                    <div class="swiper-slide"><img src="../assets/img/slide4.avif" alt="slide4_error"></div>
+                </div>
+                <div class="swiper-button-next"></div>
+                <div class="add-swiper-pagination"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </section>
+
+        <!-- cinema-Swiper -->
+        <section class="cinema-slider">
+            <div class="cinema-header">
+                <h2 class="cinema-title">Popular Cinemas</h2>
+                <a href="./cinema.html">View All →</a>
+            </div>
+
+            <div class="swiper mySwiper cinema-container">
+                <div class="swiper-wrapper" id="homeCinemaBox">
+                    <!-- JS will insert cinemas here -->
+                </div>
+            </div>
+        </section>
+
+
+        <section class="cinema-slider">
+            <div class="cinema-header">
+                <h2 class="cinema-title">Recommended Movies</h2>
+                <a href="./movie.html">View All →</a>
+            </div>
+
+            <div class="swiper mySwiper cinema-container">
+                <div class="swiper-wrapper" id="homeMovieBox">
+                    <!-- JS will insert movies here -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="divider">
+                <span class="line"></span>
+                <a href="./home2.html" class="animate__animated animate__fadeInDown foter-logo">
+                    <i class="fa-solid fa-film fa-bounce"></i> Book My Ticket
+                </a>
+                <span class="line"></span>
+            </div>
+            <div class="social-account">
+                <i class="fa-brands fa-square-facebook fa-xl" style="color: #1877f2;"></i>
+                <i class="fa-brands fa-square-x-twitter fa-xl" style="color: #ffffff;"></i>
+                <i class="fa-brands fa-square-instagram fa-xl" style="color: #d62976;"></i>
+                <i class="fa-brands fa-youtube fa-xl" style="color: #ff0000;"></i>
+                <i class="fa-brands fa-linkedin fa-xl" style="color: #0077b5;"></i>
+            </div>
+        </div>
+
+        <div class="foot-content">
+            <p>Copyright 2025 Bigtree Entertainment Pvt. Ltd. All Rights Reserved. <br>
+                The content and images used on this site are copyright protected and copyrights vests with the
+                respective owners. The usage of the content and images on this website is intended to promote the
+                works
+                and no endorsement of the artist shall be implied. Unauthorized use is prohibited and punishable by law.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // Initialize Swiper
+        var swiper = new Swiper(".add-container", {
+            spaceBetween: 30,
+            centeredSlides: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+
+        var swiper = new Swiper(".cinema-container", {
+            slidesPerView: 3,
+            spaceBetween: 30,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+        });
+        var cinemaSwiper = new Swiper(".cinema-container",
+            {
+                loop: true,
+                spaceBetween: 20,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                },
+
+                breakpoints: {
+                    0: {               // small mobile
+                        slidesPerView: 1.2,
+                        spaceBetween: 12,
+                    },
+                    480: {             // medium mobile
+                        slidesPerView: 1.5,
+                        spaceBetween: 15,
+                    },
+                    768: {             // tablet
+                        slidesPerView: 2.5,
+                        spaceBetween: 18,
+                    },
+                    1024: {            // desktop
+                        slidesPerView: 3.5,
+                        spaceBetween: 20,
+                    },
+                },
+            })
+
+
+    </script>
+
+</body>
+
+</html>

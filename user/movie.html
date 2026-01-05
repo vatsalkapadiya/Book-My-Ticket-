@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!--swiper-Slider-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="../assets/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/cinema.css">
+</head>
+
+<body>
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="./home.html" class="animate__animated animate__backInDown brand">
+                <i class="fa-solid fa-film fa-bounce"></i> Book My Ticket
+            </a>
+
+            <input type="checkbox" id="menu-toggle" class="menu-toggle">
+            <label for="menu-toggle" class="hamburger-menu">
+                <span></span>
+            </label>
+
+            <ul class="menu">
+                <li><a href="./home.html" active>Home</a></li>
+                <li><a href="./movie-details.html">Movies</a></li>
+                <li><a href="./cinema.html">Cinema</a></li>
+                <li><a href="./home.html">Plays</a></li>
+                <li><a href="./home.html">Sports</a></li>
+                <li><a href="./home.html">Events</a></li>
+                <li><a href="#">ContactUs</a></li>
+                <li>
+                    <form class="search">
+                        <input type="search" placeholder="🔍 Search for Movie, Cinema and Other">
+                    </form>
+                </li>
+                <li><a href="../registration.html"><button class="nav-btn">Sing Up</button></a></li>
+            </ul>
+        </div>
+    </header>
+    <main>
+        <aside class="filter-section">
+            <!-- Mobile Filter Button -->
+            <button class="btn btn-outline-warning d-lg-none mb-3" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#filterCanvas" aria-controls="filterCanvas">
+                Filter ☰
+            </button>
+
+            <!-- Desktop Sidebar -->
+            <div class="slidebar d-none d-lg-block">
+
+                <ul>
+                    <h1>PRICE</h1>
+                    <li>
+                        <div class="filter-item">
+                            <input type="checkbox" id="price1" name="price">
+                            <label for="price1">₹ 100-200</label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="filter-item">
+                            <input type="checkbox" id="price2" name="price">
+                            <label for="price2">₹ 200-300</label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="filter-item">
+                            <input type="checkbox" id="price3" name="price">
+                            <label for="price3">₹ 300-400</label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="filter-item">
+                            <input type="checkbox" id="price4" name="price">
+                            <label for="price4">₹ 400-500</label>
+                        </div>
+                    </li>
+                </ul>
+                <ul>
+                    <h1>Format</h1>
+                    <li>
+                        <div class="filter-item">
+                            <input type="checkbox" id="2D" name="Format">
+                            <label for="2D">2D</label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="filter-item">
+                            <input type="checkbox" id="3D" name="Format">
+                            <label for="3D">3D</label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="filter-item">
+                            <input type="checkbox" id="4DX-2D" name="Format">
+                            <label for="4DX-2D">4DX-2D</label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="filter-item">
+                            <input type="checkbox" id="4DX-3D" name="Format">
+                            <label for="4DX-3D">4DX-3D</label>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="filter-item">
+                            <input type="checkbox" id="ICE-2D" name="Format">
+                            <label for="ICE-2D">ICE-2D</label>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Mobile Offcanvas -->
+            <div class="offcanvas offcanvas-start" tabindex="-1" id="filterCanvas" aria-labelledby="filterCanvasLabel">
+                <div class="offcanvas-header">
+                    <h5 id="filterCanvasLabel">Filter</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                </div>
+                <div class="offcanvas-body">
+                    <ul class="list-unstyled">
+                        <h1>Price</h1>
+                        <li>
+                            <div class="filter-item">
+                                <input type="checkbox" id="mprice1" name="price">
+                                <label for="mprice1">₹ 100-200</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="filter-item">
+                                <input type="checkbox" id="mprice2" name="price">
+                                <label for="mprice2">₹ 200-300</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="filter-item">
+                                <input type="checkbox" id="mprice3" name="price">
+                                <label for="mprice3">₹ 300-400</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="filter-item">
+                                <input type="checkbox" id="mprice4" name="price">
+                                <label for="mprice4">₹ 400-500</label>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <ul class="list-unstyled">
+                        <h1>Format</h1>
+                        <li>
+                            <div class="filter-item">
+                                <input type="checkbox" id="m2D" name="Format">
+                                <label for="m2D">2D</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="filter-item">
+                                <input type="checkbox" id="m3D" name="Format">
+                                <label for="m3D">3D</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="filter-item">
+                                <input type="checkbox" id="m4DX-2D" name="Format">
+                                <label for="m4DX-2D">4DX-2D</label>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="filter-item">
+                                <input type="checkbox" id="mICE-2D" name="Format">
+                                <label for="mICE-2D">ICE-2D</label>
+                            </div>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </aside>
+        <section class="cinema-slider">
+            <div class="cinema-header">
+                <h2 class="cinema-title">You Might Also Like More</h2>
+            </div>
+
+
+            <div class="swiper mySwiper cinema-container">
+                <div class=" swiper-wrapper">
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img
+                                src="../assets/img/Chaniya Toli.jfif" alt="Chaniya Toli"></a>
+                    </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/kantara.jfif"
+                                alt="kantara"></a>
+                    </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/misri.jfif"
+                                alt="misri">
+                        </a> </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/thamma.jfif"
+                                alt="thamma">
+                        </a> </div>
+                </div>
+            </div>
+
+            <div class="cinema-header">
+                <h2 class="cinema-title">Hollywody Movies</h2>
+            </div>
+
+            <div class="swiper mySwiper cinema-container">
+                <div class=" swiper-wrapper">
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img
+                                src="../assets/img/Chaniya Toli.jfif" alt="Chaniya Toli"></a>
+                    </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/kantara.jfif"
+                                alt="kantara"></a>
+                    </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/misri.jfif"
+                                alt="misri">
+                        </a> </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/thamma.jfif"
+                                alt="thamma">
+                        </a> </div>
+                </div>
+            </div>
+
+            <div class="cinema-header">
+                <h2 class="cinema-title">BollyWody Movies</h2>
+            </div>
+
+            <div class="swiper mySwiper cinema-container">
+                <div class=" swiper-wrapper">
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img
+                                src="../assets/img/Chaniya Toli.jfif" alt="Chaniya Toli"></a>
+                    </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/kantara.jfif"
+                                alt="kantara"></a>
+                    </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/misri.jfif"
+                                alt="misri">
+                        </a> </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/thamma.jfif"
+                                alt="thamma">
+                        </a> </div>
+                </div>
+            </div>
+
+             <div class="cinema-header">
+                <h2 class="cinema-title">Gujarati Movies</h2>
+            </div>
+
+            <div class="swiper mySwiper cinema-container">
+                <div class=" swiper-wrapper">
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img
+                                src="../assets/img/Chaniya Toli.jfif" alt="Chaniya Toli"></a>
+                    </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/kantara.jfif"
+                                alt="kantara"></a>
+                    </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/misri.jfif"
+                                alt="misri">
+                        </a> </div>
+                    <div class="swiper-slide img-container"><a href="./movie-details.html"><img src="../assets/img/thamma.jfif"
+                                alt="thamma">
+                        </a> </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <div class="divider">
+                <span class="line"></span>
+                <a href="./home2.html" class="animate__animated animate__fadeInDown foter-logo">
+                    <i class="fa-solid fa-film fa-bounce"></i> Book My Ticket
+                </a>
+                <span class="line"></span>
+            </div>
+            <div class="social-account">
+                <i class="fa-brands fa-square-facebook fa-xl" style="color: #1877f2;"></i>
+                <i class="fa-brands fa-square-x-twitter fa-xl" style="color: #ffffff;"></i>
+                <i class="fa-brands fa-square-instagram fa-xl" style="color: #d62976;"></i>
+                <i class="fa-brands fa-youtube fa-xl" style="color: #ff0000;"></i>
+                <i class="fa-brands fa-linkedin fa-xl" style="color: #0077b5;"></i>
+            </div>
+        </div>
+
+        <div class="foot-content">
+            <p>Copyright 2025 Bigtree Entertainment Pvt. Ltd. All Rights Reserved. <br>
+                The content and images used on this site are copyright protected and copyrights vests with the
+                respective owners. The usage of the content and images on this website is intended to promote the
+                works
+                and no endorsement of the artist shall be implied. Unauthorized use is prohibited and punishable by law.
+            </p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script>
+        // Initialize Swiper
+        var swiper = new Swiper(".add-container", {
+            spaceBetween: 30,
+            centeredSlides: true,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+            navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+            },
+        });
+
+        var swiper = new Swiper(".cinema-container", {
+            slidesPerView: 3,
+            spaceBetween: 30,
+            autoplay: {
+                delay: 2500,
+                disableOnInteraction: false,
+            },
+        });
+        var cinemaSwiper = new Swiper(".cinema-container",
+            {
+                loop: true,
+                spaceBetween: 20,
+                autoplay: {
+                    delay: 3000,
+                    disableOnInteraction: false,
+                },
+
+                breakpoints: {
+                    0: {               // small mobile
+                        slidesPerView: 1.2,
+                        spaceBetween: 12,
+                    },
+                    480: {             // medium mobile
+                        slidesPerView: 1.5,
+                        spaceBetween: 15,
+                    },
+                    768: {             // tablet
+                        slidesPerView: 2.5,
+                        spaceBetween: 18,
+                    },
+                    1024: {            // desktop
+                        slidesPerView: 3.5,
+                        spaceBetween: 20,
+                    },
+                },
+            })
+
+
+    </script>
+
+</body>
+
+</html>

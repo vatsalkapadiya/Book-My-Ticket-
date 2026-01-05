@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>admin-Movie</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!--Boostrap-->
+    <link rel="stylesheet" href="../assets/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+
+    <!--cutom css-->
+    <link rel="stylesheet" href="../css/admin-coman.css">
+
+</head>
+
+<body>
+    <!-- Fixed Navbar -->
+    <header class="admin-navbar d-flex justify-content-between align-items-center px-4">
+        <div class="brand d-flex align-items-center gap-2">
+            <i class="fa-solid fa-film text-warning"></i>
+            <a href="./home.html" class="text-white fw-bold text-decoration-none">Book My Ticket</a>
+        </div>
+        <div class="user-icon">
+            <i class="fa-solid fa-user fa-lg text-warning"></i>
+        </div>
+    </header>
+    <!-- Main Layout -->
+    <main class="admin-main d-flex">
+        <!-- Sidebar -->
+        <aside class="sidebar p-3">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a href="./admin-cinema.html" class="nav-link">Cinema</a></li>
+                <li class="nav-item"><a href="./admin-movie.html" class="nav-link active">Movie</a></li>
+                <li class="nav-item"><a href="./admin-seat.html" class="nav-link">Seat</a></li>
+            </ul>
+        </aside>
+
+        <!-- Content -->
+        <section class="content container-fluid py-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1 class="fw-bold">Movie</h1>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#AddMovieModal">
+                    + Add Movie
+                </button>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered align-middle">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>MID</th>
+                            <th>MOVIE</th>
+                            <th>DECRIPTION</th>
+                            <th>CINEMA</th>
+                            <th>TIME</th>
+                            <th>POSTER</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <!-- Example Table -->
+                    <tbody id="movie-table-body">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+
+    <form onsubmit="return validateForm()">
+        <div class="modal fade" id="AddMovieModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add Movie</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body d-flex gap-3">
+                        <div class="flex-grow-1">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="MovieName" placeholder="Movie Name">
+                                <label for="MovieName">Movie Name</label>
+                                <div id="err-name"></div>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="Movie_Description"
+                                    placeholder="Description">
+                                <label for="Movie_Description">Description</label>
+                                <div id="err-description"></div>
+                            </div>
+                            <div class="mb-3">
+                                <select class="form-select" id="CinemaList">
+                                    <option selected disabled>SELECT CINEMA</option>
+                                </select>
+                                <span id="err-cinema-dropdown"></span>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Show Time</label>
+                                <div class="d-flex gap-2">
+                                    <input type="time" class="form-control" id="ShowTimeInput">
+                                    <button type="button" class="btn btn-success" id="addTimeBtn">Add</button>
+                                </div>
+
+                                <div id="timeList" class="mt-2"></div>
+                            </div>
+
+                            <div>
+                                <button class="form-control btn btn-primary" id="movie_add">Add +</button>
+                            </div>
+
+                        </div>
+                        <div class="d-flex flex-column justify-content-center poster">
+                            <label class="form-label">Movie Image + </label>
+                            <input type="file" class="form-control form-control-sm" id="movie-img" accept="image/*">
+                            <div id="err-movie-img"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <!--js-->
+    <script src="../js/admin-movie.js"></script>
+
+    <!-- Boostrap-js -->
+    <script src="../assets/bootstrap-5.0.2-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

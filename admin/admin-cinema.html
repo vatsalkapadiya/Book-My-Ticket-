@@ -1,0 +1,133 @@
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>admin-cinema</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!--Boostrap-->
+    <link rel="stylesheet" href="../assets/bootstrap-5.0.2-dist/css/bootstrap.min.css">
+
+    <!--cutom css-->
+    <link rel="stylesheet" href="../css/admin-coman.css">
+
+    <!--js-->
+    <script src="../js/admin-cinema.js" defer></script>
+</head>
+
+<body>
+    <!-- Fixed Navbar -->
+    <header class="admin-navbar d-flex justify-content-between align-items-center px-4">
+        <div class="brand d-flex align-items-center gap-2">
+            <i class="fa-solid fa-film text-warning"></i>
+            <a href="./home.html" class="text-white fw-bold text-decoration-none">Book My Ticket</a>
+        </div>
+        <div class="user-icon">
+            <i class="fa-solid fa-user fa-lg text-warning"></i>
+        </div>
+    </header>
+    <!-- Main Layout -->
+    <main class="admin-main d-flex">
+        <!-- Sidebar -->
+        <aside class="sidebar p-3">
+            <ul class="nav flex-column">
+                <li class="nav-item"><a href="./admin-cinema.html" class="nav-link active">Cinema</a></li>
+                <li class="nav-item"><a href="./admin-movie.html" class="nav-link">Movie</a></li>
+                <li class="nav-item"><a href="./admin-seat.html" class="nav-link">Seat</a></li>
+            </ul>
+        </aside>
+
+        <!-- Content -->
+        <section class="content container-fluid py-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h1 class="fw-bold">Cinema</h1>
+                <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addCinemaModal">
+                    + Add Cinema
+                </button>
+            </div>
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table class="table  table-bordered table-hover  align-middle ">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>CID</th>
+                            <th>CINEMA</th>
+                            <th>LOCATION</th>
+                            <th>FACILITIES</th>
+                            <th>POSTER</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <!-- Example Table -->
+                    <tbody id="cinema-table-body">
+                        <tr>
+                            <td>1</td>
+                            <td>PVR</td>
+                            <td>Mumbai</td>
+                            <td>AC, Dolby</td>
+                            <td><img src="../assets/img/inox_4.jfif" width="60" /></td>
+                            <td class="d-flex justify-content-evenly"><button class="btn btn-sm btn-warning">Edit <i
+                                        class="fa-regular fa-pen-to-square" style="color: #000000;"></i></button>
+                                <button class="btn btn-sm btn-warning">Delete <i class="fa-solid fa-trash"
+                                        style="color: #000000;"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal -->
+    <form id="cinemaform">
+        <div class="modal fade" id="addCinemaModal" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add Cinema</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body d-flex gap-3">
+                        <div class="flex-grow-1">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="cinemaName" placeholder="Cinema Name">
+                                <label for="cinemaName">Cinema Name</label>
+                                <div id="error_Name"></div>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="cinemaLocation" placeholder="Location">
+                                <label for="cinemaLocation">Location</label>
+                                <div id="error_location"></div>
+                            </div>
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="cinemaFacilities" placeholder="Facilities">
+                                <label for="cinemaFacilities">Facilities</label>
+                                <div id="error_facilities"></div>
+                            </div>
+                            <div>
+                                <button type="submit" class="form-control btn btn-primary" id="addBtn">Add
+                                    +</button>
+                            </div>
+                        </div>  
+                        <div class="d-flex flex-column justify-content-center poster">
+                            <label class="form-label">Cinema Image + </label>
+                            <input type="file" class="form-control form-control-sm" id="cinema_img" accept="image/*">
+                            <div id="error_img"></div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+    </form>
+    <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+    </div>
+    </div>
+    </div>
+    </div>
+
+    <script src="../assets/bootstrap-5.0.2-dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>
